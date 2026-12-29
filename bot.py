@@ -107,9 +107,6 @@ def check(s1, s2):
         seen.add(key)
         with open(SEEN_FILE, "a") as f:
             f.write(key + "\n")
-
-if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
-    notify("البوت شغال من GitHub ✅")
 for s1, s2 in PAIRS:
     try:
         check(s1, s2)
