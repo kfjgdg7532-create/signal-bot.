@@ -103,7 +103,7 @@ def check(s1, s2):
             continue
         target = level - sign * RR * abs(stop - level)
         word = "بيع" if side == "sell" else "شراء"
-        notify(f"إشارة {word} {s1}\nالوقت: {t}\nالدخول: {level:.2f}\nالستوب: {stop:.2f}\nالهدف: {target:.2f}")
+        notify(f"إشارة {word} {s1}\nالوقت: {t}\nالدخول: {level:.2f}\nالستوب: {stop:.2f}\nالهدف: {target:.2f}\n\nللوسيط: خذ إغلاق شمعة 5 دقائق {a.index[-1].tz_convert('Asia/Baghdad'):%H:%M} وأضف:\nدخول {level - a['Close'].iloc[-1]:+.2f}\nستوب {stop - a['Close'].iloc[-1]:+.2f}\nهدف {target - a['Close'].iloc[-1]:+.2f}")
         seen.add(key)
         with open(SEEN_FILE, "a") as f:
             f.write(key + "\n")
